@@ -16,6 +16,9 @@ Makefile.win
 *.bak
 *.log
 
+# Dev-C++ 在 src/ 下运行时误生成的副本（正常应该写在仓库根目录的 data/）
+src/data/
+
 # 编辑器 / 系统
 .vscode/
 .idea/

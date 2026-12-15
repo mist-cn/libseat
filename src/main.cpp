@@ -9,6 +9,7 @@
 // ---------------------------------------------------------------------------
 #include <cstdlib>
 #include <ctime>
+#include <fstream>
 #include <iostream>
 #include <string>
 
@@ -146,6 +147,24 @@ static void showData(Store& st) {
     std::cout << "\n";
 }
 
+// ------------------------------------------------------------------ 数据目录
+
+// Dev-C++ 把 exe 生成在 src/ 下，运行时工作目录就是 src/，
+// 这时相对路径 "data" 会落到 src/data（而不是项目根目录的 data）。
+// 所以这里优先认「带 .gitkeep 的 data」——那就是仓库里真正的数据目录。
+static bool readable(const std::string& p) {
+    std::ifstream f(p.c_str());
+    return f.good();
+}
+
+static std::string detectDataDir() {
+    if (readable("data/.gitkeep"))     return "data";
+    if (readable("../data/.gitkeep"))  return "../data";
+    if (readable("data/seats.csv"))    return "data";
+    if (readable("../data/seats.csv")) return "../data";
+    return "data";
+}
+
 // ------------------------------------------------------------------ 主程序
 
 int main() {
@@ -154,6 +173,7 @@ int main() {
 #endif
 
     Store st;
+    st.dir = detectDataDir();
     if (!st.loadAll()) {
         std::cout << "数据文件有 " << st.loadErrors.size() << " 处问题：\n";
         for (std::size_t i = 0; i < st.loadErrors.size(); ++i)

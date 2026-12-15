@@ -1,0 +1,2 @@
+id,studentId,seatId,slotId,status,createTime,signInTime,signOutTime,closeTime,closeReason,source
+R000001,S001,A01,S0001,Booked,2026-10-05 08:30:00,,,,,NORMAL
